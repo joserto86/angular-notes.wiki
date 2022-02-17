@@ -5,17 +5,17 @@ RxJs es el port a JavaScript de la librería Reactive Extensions que ha sido por
 **¿Qué es la programación reactiva?**
 La programación Reactiva es programación orientada al manejo de streams de datos asíncronos y la propagación del cambio. Está es un poco la frase standard, pero nos deja un poco fríos al leerla, así que vamos a tratar de explicarlo con un poquito más de detalle.
 
-RxJS
+### RxJS
 
 * Subscribe
-* * Emits items 
+  * Emits items 
 
 * Pipe a través de un conjunto de de operadores
 
 * Observer
-* * next()
-* * error()
-* * complete()
+  * next()
+  * error()
+  * complete()
 
 * Unsubscribe
 
