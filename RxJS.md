@@ -71,7 +71,7 @@ of(2, 4, 6)
     ).subscribe(console.log);
 ```  
 
-Hay multitud de operadores, se pueden ver todos en el sitio oficial de [RxJS](https://rxjs.dev/) en el siguiente [enlace ](https://rxjs.dev/guide/operators). Además hay una funcionalidad muy útil que permite al desarrollador que operador utilizar de acuerdo a sus necesidades (![https://rxjs.dev/operator-decision-tree](Operator Decision Tree))
+Hay multitud de operadores, se pueden ver todos en el sitio oficial de [RxJS](https://rxjs.dev/) en el siguiente [enlace ](https://rxjs.dev/guide/operators). Además hay una funcionalidad muy útil que permite al desarrollador que operador utilizar de acuerdo a sus necesidades: [https://rxjs.dev/operator-decision-tree](Operator Decision Tree)
 
 
 
