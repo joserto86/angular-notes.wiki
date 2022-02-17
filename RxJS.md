@@ -5,7 +5,7 @@ RxJs es el port a JavaScript de la librería Reactive Extensions que ha sido por
 **¿Qué es la programación reactiva?**
 La programación Reactiva es programación orientada al manejo de streams de datos asíncronos y la propagación del cambio. Está es un poco la frase standard, pero nos deja un poco fríos al leerla, así que vamos a tratar de explicarlo con un poquito más de detalle.
 
-### RxJS
+### RxJS Terminología
 
 * Subscribe
   * Emits items 
@@ -19,11 +19,13 @@ La programación Reactiva es programación orientada al manejo de streams de dat
 
 * Unsubscribe
 
-En angular no es habitual crear Observables mediante el operador `new`, en cambio nos encontraremos estas maneras de declarar obsevables:
+
+
+
+En angular no es habitual crear Observables mediante el operador `new` con un constructor, en cambio nos encontraremos estas maneras de declarar obsevables:
 
 ```angularjs
-const customStream = of('var1', 'var2'); 
-//equivale a:
+const customStream = of('var1', 'var2');  //equivale a:
 
 const customStream = new Observable(custom => {
     custom.next('var1');
@@ -31,12 +33,11 @@ const customStream = new Observable(custom => {
     custom.complete();
 });
 
-
 const customStream = from(['var1', 'var2']) //crea un Observable desde un array o cualquier otra estructura
 
 ```
 
-## of vs from
+### of vs from
 
 Si pasamos un array a cualquiera de las dos funciones, `of(array)` emitirá un sólo elemento (el array), en cambio, `from(array)` emitirá tantos como elementos tenga el array.
 
@@ -45,8 +46,32 @@ Por tanto:
 ```angularjs
 of(...array) // equivale a:
 from(array)
+```
+
+### Resumen
 
 
+* Observable: Cualquier stream de datos 
+* Observer: Objeto que que observa el stream, con los métodos ya comentados (`next(), error(), complete()`)
+* Subcriber: Observer que puede desuscribir `unsubscribe`
+* Subscription: Represa la ejecución de un Observable, mediante el método `subcribe()` el Observable retorna un Subcription
+
+
+
+## Operators:
+
+Los operadores son funciones que se usan para transformar y manipular los elementos de un Observable. Podemos aplicar estos operadores utiizando el método `pipe()`:
+
+```angular2html
+of(2, 4, 6)
+    .pipe(
+        map(item => item * 2),
+        tap(item => console.log(item)),
+        take(2)
+    ).subscribe(console.log);
+```  
+
+Hay multitud de operadores, se pueden ver todos en el sitio oficial de [RxJS](https://rxjs.dev/) en el siguiente [enlace ](https://rxjs.dev/guide/operators). Además hay una funcionalidad muy útil que permite al desarrollador que operador utilizar de acuerdo a sus necesidades ([https://rxjs.dev/operator-decision-tree](Operator Decision Tree))
 
 
 
