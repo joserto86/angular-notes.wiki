@@ -73,5 +73,24 @@ of(2, 4, 6)
 
 Hay multitud de operadores, se pueden ver todos en el sitio oficial de [RxJS](https://rxjs.dev/) en el siguiente [enlace ](https://rxjs.dev/guide/operators). Además hay una funcionalidad muy útil que permite al desarrollador que operador utilizar de acuerdo a sus necesidades: ([Operator Decision Tree](https://rxjs.dev/operator-decision-tree))
 
+Estos son algunos de los mas usados:
+
+* **map:** Se utiliza para transformar la información de cada uno de los elementos del Observable y crea un stream de salida. Si se define un error dentro del operador, se dejan de emitir el resto de elementos del observable, y no se ejecuta el método `complete` del Observable
+
+```
+of(2, 4, 6)
+    .pipe(
+        map(item => item * 2),
+        map(item => {
+            if (item === 0) {
+                throw new Error('zero detected')
+            }
+        })
+    ).subscribe(console.log)  
+
+```
+
+* **tap:** Se utiliza para debug, ejecuta una función sobre el stream sin modificarlo.
+* **take** Emite un numero concreto de elementos del stream, concreatemente es un operador para filtrar elementos.
 
 
