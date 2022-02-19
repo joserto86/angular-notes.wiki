@@ -93,4 +93,13 @@ of(2, 4, 6)
 * **tap:** Se utiliza para debug, ejecuta una función sobre el stream sin modificarlo.
 * **take** Emite un numero concreto de elementos del stream, concreatemente es un operador para filtrar elementos.
 
+### Async pipe:
+
+``` 
+products$ | async
+```
+Se suscribe al al Observable cuando el componente es inicializado y retorna cada uno de los elementos emitidos por el Observable. Automáticamente se desuscribe cuando el componente es destruido.
+
+
+
 
