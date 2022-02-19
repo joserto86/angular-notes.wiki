@@ -92,6 +92,7 @@ of(2, 4, 6)
 
 * **tap:** Se utiliza para debug, ejecuta una función sobre el stream sin modificarlo.
 * **take** Emite un numero concreto de elementos del stream, concreatemente es un operador para filtrar elementos.
+* **catchError** Captura cualquier error ocurrido en un Observable, se utiliza para capturar y relanzar el error o remplazar el error dentro del Oservable para continuar la ejecución tras el error ocurrido.
 
 ### Async pipe:
 
@@ -101,5 +102,27 @@ products$ | async
 Se suscribe al al Observable cuando el componente es inicializado y retorna cada uno de los elementos emitidos por el Observable. Automáticamente se desuscribe cuando el componente es destruido.
 
 
+## Handling Errors:
 
+Existen dos estrategias principales para el manejo de errores en RxJS
+
+- **Catch and Replace:**
+
+    `catchError(this.handleError)`
+    Esta estrategia consiste en capturar el error en el Observable y reemplazarlo por un nuevo Observable.
+
+```
+return this.http.get<Item[]>(this.itemUrl)
+    .pipe(
+        catchError(err => {
+            console.log(err);
+            return of([{id: 1, itemName: 'item1'},
+                       {id: 1, itemName: 'item1'}]);
+        });
+    )
+
+```
+
+
+- **Catch and Rethrow**
 
