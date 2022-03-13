@@ -136,7 +136,70 @@ return this.http.get<Item[]>(this.itemUrl)
     )
 ```
 
-## ChangeDetection:
+## Map Operator:
+
+Como hemos visto mas arriba se utiliza para transformar la información. A continuación se explican algunas estrategias para transformar el resultado de una petición Http en la que se obtiene un array de elementos "empaquetado"
+
+Estrategias:
+
+- Mapping del Array emitido:
+
+```
+products$ = this.http.get<Product[]>(this.productsUrl)
+    .pipe(
+        map(products => products),
+        catchError(this.handleError)
+    )
+```
+
+- Mapping del Array de elementos
+
+```
+products$ = this.http.get<Product[]>(this.productsUrl)
+    .pipe(
+        map(products => 
+           products.map(product => product.price ? product.price * 1.5 : 0)
+        ),
+        catchError(this.handleError)
+    )
+```
+
+- Transformar el Array de elementos.
+
+```
+products$ = this.http.get<Product[]>(this.productsUrl)
+    .pipe(
+        map(products => 
+           products.map(product => ({
+               id: product.id,
+               productName: product.productName,
+               productCode: product.productCode,
+               description: product.description,
+               price: product.price * 1.5
+           } as Product))
+        ),
+        catchError(this.handleError)
+    )
+
+// se puede simplificar de la siguiente manera con el operador '...'
+
+products$ = this.http.get<Product[]>(this.productsUrl)
+    .pipe(
+        map(products => 
+           products.map(product => ({
+               ...product,
+               price: product.price * 1.5
+           } as Product))
+        ),
+        catchError(this.handleError)
+    )
+
+```
+
+
+
+
+
 
 Notifica el cambio en el observable
 
