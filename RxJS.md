@@ -135,3 +135,15 @@ return this.http.get<Item[]>(this.itemUrl)
         });
     )
 ```
+
+## ChangeDetection:
+
+Notifica el cambio en el observable
+
+```
+@Component({
+  templateUrl: './product-list.component.html',
+  styleUrls: ['./product-list.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush
+})
+```
