@@ -99,7 +99,7 @@ of(2, 4, 6)
 ``` 
 products$ | async
 ```
-Se suscribe al al Observable cuando el componente es inicializado y retorna cada uno de los elementos emitidos por el Observable. Automáticamente se desuscribe cuando el componente es destruido.
+Se suscribe al al Observable cuando el componente es inicializado y retorna cada uno de los elementos emitidos por el Observable sin necesidad de suscribirse. Automáticamente se desuscribe cuando el componente es destruido.
 
 
 ## Handling Errors:
@@ -126,3 +126,12 @@ return this.http.get<Item[]>(this.itemUrl)
 
 - **Catch and Rethrow**
 
+```
+return this.http.get<Item[]>(this.itemUrl)
+    .pipe(
+        catchError(err => {
+            console.log(err);
+            throw Error('Could not retrieve');
+        });
+    )
+```
