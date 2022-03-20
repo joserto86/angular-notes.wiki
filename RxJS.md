@@ -209,13 +209,42 @@ Al igual que `combineLatest` no se emitirá información alguna hasta que alguno
 source$.pipe(withLatestFrom(b$, c$))
 ```
 
-
-Notifica el cambio en el observable
+- filter(): Se utiliza para filtrar la información de acuerdo a algún criterio. Es un operador de transformación
 
 ```
-@Component({
-  templateUrl: './product-list.component.html',
-  styleUrls: ['./product-list.component.css'],
-  changeDetection: ChangeDetectionStrategy.OnPush
-})
+filter(item => item === 'filtro')
 ```
+
+## Subject:
+
+Es un tipo especial de Observable que implementa la interfaz Observer
+
+```
+private categorySelectedSubject = new Subject<number>();
+categorySelectedAction$ = this.categorySelectedSubject.asObservable();
+
+onSelected(categoryId: string): void {
+  this.categorySelectedSubject.next(+categoryId);
+}
+
+products$ = combineLatest([
+  this.productService.productsWithCategory$,
+  this.categorySelectedAction$
+]).pipe(
+    map(([products, selectedCategoryId]) => products.filter(...)
+)
+```
+
+- StartWith('value'): Establece un valor por defecto, es un operador que combina un valor inicial con un Observable y retorna un Observable resultado de la operación.
+
+- BehaviourSubject: Tipo especial de Subject que emite un valor inicial.
+
+``` 
+products$ = combineLatest([
+  this.productService.productsWithCategory$,
+  this.categorySelectedAction$.pipe(startWith(0))
+.pipe(...)
+//equivale a 
+
+private categorySelectedSubject = new BehaviourSubject<number>(0);
+
