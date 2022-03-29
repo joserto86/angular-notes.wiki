@@ -198,18 +198,18 @@ products$ = this.http.get<Product[]>(this.productsUrl)
 
 ## Combinando distintas fuentes de datos:
 
-- combineLatest(a$, b$, c$): Obtendrá como resultado un observable con el último de los valores emitidos de cada uno de los observables. No se emitirá información alguna hasta que los observables introducidos como parámetros emitan al menos un valor.
+- `combineLatest(a$, b$, c$)`: Obtendrá como resultado un observable con el último de los valores emitidos de cada uno de los observables. No se emitirá información alguna hasta que los observables introducidos como parámetros emitan al menos un valor.
 
-- forkJoin([a$, b$, c$]): Sólo tendrá en cuenta el último valor emitido por cada uno de los observables.
+- `forkJoin([a$, b$, c$])`: Sólo tendrá en cuenta el último valor emitido por cada uno de los observables.
 
-- withLatestFrom() : Sólo emitirá cuando el array fuente emita, combina un array fuente con los observables pasados como parámetro.
+- `withLatestFrom()` : Sólo emitirá cuando el array fuente emita, combina un array fuente con los observables pasados como parámetro.
 Al igual que `combineLatest` no se emitirá información alguna hasta que alguno de los obsevables implicados emita algún valor
 
 ```
 source$.pipe(withLatestFrom(b$, c$))
 ```
 
-- filter(): Se utiliza para filtrar la información de acuerdo a algún criterio. Es un operador de transformación
+- `filter()`: Se utiliza para filtrar la información de acuerdo a algún criterio. Es un operador de transformación
 
 ```
 filter(item => item === 'filtro')
