@@ -248,3 +248,12 @@ products$ = combineLatest([
 
 private categorySelectedSubject = new BehaviourSubject<number>(0);
 
+`scan((acc, curr) => acc + curr)`: Es un operador de transformación que retorna un Observable. 
+
+Se utiliza como un método acumulador, va sumando los valores del Observable. Se le puede especificar un valor inicial como parámetro, en caso de no hacerlo, el valor inicial será el primer elemento del observable.
+
+Una vez el estado inicial está seteado, cuando un nuevo elemento es emitido, éste se emite en el Observable de salida.
+
+`merge($a, $b, $c)`: Se usa para combinar secuencias del mismo tipo obteniendo como resultado un Observable con la mezcla de los parámetros de entrada. No es 'pipeable'
+
+
