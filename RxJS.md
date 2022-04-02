@@ -247,6 +247,7 @@ products$ = combineLatest([
 //equivale a 
 
 private categorySelectedSubject = new BehaviourSubject<number>(0);
+```
 
 `scan((acc, curr) => acc + curr)`: Es un operador de transformación que retorna un Observable. 
 
