@@ -256,4 +256,29 @@ Una vez el estado inicial está seteado, cuando un nuevo elemento es emitido, é
 
 `merge($a, $b, $c)`: Se usa para combinar secuencias del mismo tipo obteniendo como resultado un Observable con la mezcla de los parámetros de entrada. No es 'pipeable'
 
+## Caching data
+
+- `shareReplay(bufferSize)`: Toma como argumento opcional el número de elementos que se cachearan en el buffer y se replicarán.
+
+- `share(config)`: Toma como argumento un objeto de configuración. Se utiliza para tener mayor control sobre share Observables que con el aterior.  
+
+Refrescar cache:
+
+```
+private refresh = new BehaviourSubject<void>(undefined);
+
+products$ = this.refresh
+    .pipe(
+        mergeMap(() => this.http.get<Product[]>(this.url)
+           .pipe(
+              catchError(this.handleError)
+           )
+    ));
+```
+
+## Input Observables to Output Observables métodos:
+
+- `concatMap()`
+- `mergeMap()`
+- `switchMap()`
 
